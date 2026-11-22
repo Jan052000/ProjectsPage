@@ -12,7 +12,7 @@ const projects = [
     new Project("ApolloTestClient", "Eine Testseite, die den Apollo GraphQL Server aus einem anderen Projekt abfragt", "https://github.com/Jan052000/ApolloTestClient", "Public", "TypeScript, HTML, SCSS", "Angular, ApolloGraphQL")
 ];
 const projectListElement = document.querySelector("project-list");
-projectListElement.setAttribute(ProjectList.projectListAttributeName, JSON.stringify(projects));
+projectListElement.projectList = projects;
 //#endregion
 
 //#region Assign handler for switching theme

@@ -25,13 +25,32 @@ class Project {
 class ProjectList extends HTMLElement {
 
     /**
-     * Name for the attribute of the list content
-     */
-    static get projectListAttributeName() { return "projectlist" };
-    /**
      * Id for the wrapping div
      */
     projectArea = "projectArea";
+
+    _projectList;
+    get projectList() { return this._projectList };
+    set projectList(newValue) {
+        if (!(newValue instanceof Array))
+            newValue = JSON.parse(newValue);
+        if (!newValue)
+            return;
+        while (this.projectAreaElement.lastElementChild) {
+            this.projectAreaElement.removeChild(this.projectAreaElement.lastElementChild);
+        }
+        for (let i = 0; i < newValue.length; i++) {
+            const newProject = new ProjectElement();
+            newProject.setAttribute(ProjectElement.projectTitleName, newValue[i].projectTitle);
+            newProject.setAttribute(ProjectElement.projectDescription, newValue[i].projectDescription);
+            newProject.setAttribute(ProjectElement.projectLink, newValue[i].projectLink);
+            newProject.setAttribute(ProjectElement.projectStatus, newValue[i].projectStatus);
+            newProject.setAttribute(ProjectElement.projectLanguages, newValue[i].projectLanguages);
+            newProject.setAttribute(ProjectElement.projectFrameworks, newValue[i].projectFrameworks);
+            this.projectAreaElement.appendChild(newProject);
+        }
+        this._projectList = newValue;
+    }
 
     template = document.createElement("template");
     templateContent = `
@@ -47,34 +66,6 @@ class ProjectList extends HTMLElement {
         const shadow = this.attachShadow({ mode: "open" });
         shadow.append(this.template.content.cloneNode(true));
         this.projectAreaElement = shadow.querySelector(`#${this.projectArea}`);
-    }
-
-    static get observedAttributes() {
-        return [ProjectList.projectListAttributeName];
-    }
-
-    attributeChangedCallback(name, oldValue, newValue) {
-        switch (name) {
-            case ProjectList.projectListAttributeName:
-                if (!(newValue instanceof Array))
-                    newValue = JSON.parse(newValue);
-                if (!newValue)
-                    return;
-                while (this.projectAreaElement.lastElementChild) {
-                    this.projectAreaElement.removeChild(this.projectAreaElement.lastElementChild);
-                }
-                for (let i = 0; i < newValue.length; i++) {
-                    const newProject = new ProjectElement();
-                    newProject.setAttribute(ProjectElement.projectTitleName, newValue[i].projectTitle);
-                    newProject.setAttribute(ProjectElement.projectDescription, newValue[i].projectDescription);
-                    newProject.setAttribute(ProjectElement.projectLink, newValue[i].projectLink);
-                    newProject.setAttribute(ProjectElement.projectStatus, newValue[i].projectStatus);
-                    newProject.setAttribute(ProjectElement.projectLanguages, newValue[i].projectLanguages);
-                    newProject.setAttribute(ProjectElement.projectFrameworks, newValue[i].projectFrameworks);
-                    this.projectAreaElement.appendChild(newProject);
-                }
-                break;
-        }
     }
 }
 
