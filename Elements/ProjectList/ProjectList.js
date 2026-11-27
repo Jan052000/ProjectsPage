@@ -4,11 +4,22 @@
 class Project {
 
     /**
+     * Possible statuses for project
+     * @enum {String}
+     */
+    static ProjectStatuses = Object.freeze(
+        {
+            PRIVATE: "Private",
+            PUBLIC: "Public"
+        }
+    );
+
+    /**
      * Creates a new Project
      * @param {String} projectTitle Title of the Project
      * @param {String} projectDescription Short description
      * @param {String} projectLink Link to project
-     * @param {String} projectStatus Availability of project
+     * @param {(typeof Project.ProjectStatuses)[keyof typeof Project.ProjectStatuses]} projectStatus Availability of project
      * @param {String} projectLanguages Languages used in project
      * @param {String} projectFrameworks Frameworks used in project
      */
