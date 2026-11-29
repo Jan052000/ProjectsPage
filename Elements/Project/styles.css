@@ -3,6 +3,12 @@
     color: var(--text-primary);
 }
 
+.disable-select{
+    user-select: none;
+    -ms-user-select: none;
+    -moz-user-select: none;
+}
+
 a {
     text-decoration: none;
     color: inherit;

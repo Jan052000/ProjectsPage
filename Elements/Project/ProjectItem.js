@@ -40,7 +40,7 @@ class ProjectElement extends HTMLElement {
     <link rel="stylesheet" href="./Elements/Project/styles.css">
     <link rel="stylesheet" href="global.css">
     <a id="${ProjectElement.projectLink}">
-        <div class="wrapper Rounded">
+        <div class="wrapper Rounded disable-select">
             <div id=${ProjectElement.projectTitleName} class ="title">Titel</div>
             <div id="${ProjectElement.projectDescription}">Beschreibung</div>
             <div id="${ProjectElement.projectLanguages}">Sprachen</div>
@@ -75,7 +75,7 @@ class ProjectElement extends HTMLElement {
             case ProjectElement.projectLink:
                 this._projectLink = newValue;
                 if (this._projectStatus === Project.ProjectStatuses.PUBLIC)
-                this.projectLinkElement.href = newValue;
+                    this.projectLinkElement.href = newValue;
                 break;
             case ProjectElement.projectDescription:
                 this.projectDescriptionElement.innerHTML = newValue;
