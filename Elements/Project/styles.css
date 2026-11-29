@@ -20,6 +20,6 @@ a {
     font-size: larger;
 }
 
-:hover {
+a[href] > :hover{
     background-color: var(--accent-primary);
 }
