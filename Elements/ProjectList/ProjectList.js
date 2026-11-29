@@ -4,12 +4,8 @@
 class Project {
 
     /**
-     * @typedef {(typeof Project.ProjectStatuses)[keyof typeof Project.ProjectStatuses]} ProjectStatusValues
-     */
-
-    /**
      * Possible statuses for project
-     * @enum {String}
+     * @readonly
      */
     static ProjectStatuses = Object.freeze(
         {
@@ -23,7 +19,7 @@ class Project {
      * @param {String} projectTitle Title of the Project
      * @param {String} projectDescription Short description
      * @param {String} projectLink Link to project
-     * @param {ProjectStatusValues} projectStatus Availability of project
+     * @param {Project.ProjectStatuses | (typeof Project.ProjectStatuses)[keyof typeof Project.ProjectStatuses]} projectStatus Availability of project
      * @param {String} projectLanguages Languages used in project
      * @param {String} projectFrameworks Frameworks used in project
      */
