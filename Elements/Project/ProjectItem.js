@@ -24,6 +24,16 @@ class ProjectElement extends HTMLElement {
      * Concatinated list of frameworks
      */
     static get projectFrameworks() { return "projectframeworks" };
+    /**
+     * Internal buffer for project status
+     * @type {(typeof Project.ProjectStatuses)[keyof typeof Project.ProjectStatuses] | undefined}
+     */
+    _projectStatus = undefined;
+    /**
+     * Internal buffer for project link
+     * @type {String | undefined}
+     */
+    _projectLink = undefined;
 
     template = document.createElement("template");
     templateContent = `
@@ -63,13 +73,18 @@ class ProjectElement extends HTMLElement {
                 this.projectTitleElement.innerHTML = newValue;
                 break;
             case ProjectElement.projectLink:
+                this._projectLink = newValue;
+                if (this._projectStatus === Project.ProjectStatuses.PUBLIC)
                 this.projectLinkElement.href = newValue;
                 break;
             case ProjectElement.projectDescription:
                 this.projectDescriptionElement.innerHTML = newValue;
                 break;
             case ProjectElement.projectStatus:
+                this._projectStatus = newValue;
                 this.projectStatusElement.innerHTML = `Status: ${newValue}`;
+                if (newValue === Project.ProjectStatuses.PUBLIC)
+                    this.setAttribute(ProjectElement.projectLink, this._projectLink);
                 break;
             case ProjectElement.projectLanguages:
                 this.projectLanguagesElement.innerHTML = `Sprachen: ${newValue}`;
