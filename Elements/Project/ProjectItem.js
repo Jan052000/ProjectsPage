@@ -39,7 +39,7 @@ class ProjectElement extends HTMLElement {
     templateContent = `
     <link rel="stylesheet" href="./Elements/Project/styles.css">
     <link rel="stylesheet" href="global.css">
-    <a id="${ProjectElement.projectLink}">
+    <a id="${ProjectElement.projectLink}" target="_blank" rel="noopener noreferrer">
         <div class="wrapper Rounded disable-select">
             <div id=${ProjectElement.projectTitleName} class ="title">Titel</div>
             <div id="${ProjectElement.projectDescription}">Beschreibung</div>
