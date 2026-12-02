@@ -9,8 +9,8 @@ class Project {
      */
     static ProjectStatuses = Object.freeze(
         {
-            PRIVATE: "Private",
-            PUBLIC: "Public"
+            PRIVATE: "Privat",
+            PUBLIC: "Öffentlich"
         }
     );
 
