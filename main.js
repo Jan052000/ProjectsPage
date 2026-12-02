@@ -10,7 +10,7 @@ const projects = [
     new Project("AusbildungWeb", "Snake, Solitaire, Tetris und Minesweeper implementierungen", "https://github.com/Jan052000/AusbildungWeb", Project.ProjectStatuses.PUBLIC, "TypeSctipr, JavaScript, HTML, CSS", ""),
     new Project("ApolloTestServer", "Ein Apollo GraphQL Server mit DND Zaubersprüchen als Daten", "https://github.com/Jan052000/ApolloTestServer", Project.ProjectStatuses.PUBLIC, "TypeScript", "Node.js, ApolloGraphQL"),
     new Project("ApolloTestClient", "Eine Testseite, die den Apollo GraphQL Server aus einem anderen Projekt abfragt", "https://github.com/Jan052000/ApolloTestClient", Project.ProjectStatuses.PUBLIC, "TypeScript, HTML, SCSS", "Angular, ApolloGraphQL"),
-    new Project("ProjectsPage", "The source code for this page", "https://github.com/Jan052000/ProjectsPage", Project.ProjectStatuses.PUBLIC, "JavaScript, HTML, CSS", "")
+    new Project("ProjectsPage", "Der Code für diese Setie", "https://github.com/Jan052000/ProjectsPage", Project.ProjectStatuses.PUBLIC, "JavaScript, HTML, CSS", "")
 ];
 const publicProjectListElement = document.querySelector("#publicProjects");
 publicProjectListElement.projectList = projects.filter(p => p.projectStatus === Project.ProjectStatuses.PUBLIC);
