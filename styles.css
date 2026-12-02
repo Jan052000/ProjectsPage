@@ -2,6 +2,8 @@ body {
     background-color: var(--bg-main);
     color: var(--text-primary);
     font-size: larger;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
 }
 
 .card {
