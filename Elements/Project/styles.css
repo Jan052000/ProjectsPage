@@ -23,3 +23,8 @@ a {
 a[href] > :hover{
     background-color: var(--accent-primary);
 }
+
+div > div{
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+}
