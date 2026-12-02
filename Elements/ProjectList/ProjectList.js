@@ -40,8 +40,16 @@ class ProjectList extends HTMLElement {
      */
     projectArea = "projectArea";
 
+    /**
+     * Internal buffer for project list
+     * @type {Project[]}
+     */
     _projectList;
     get projectList() { return this._projectList };
+    /**
+     * Sets project list and generates content
+     * @param {Project[]} newValue 
+     */
     set projectList(newValue) {
         if (!(newValue instanceof Array))
             newValue = JSON.parse(newValue);
