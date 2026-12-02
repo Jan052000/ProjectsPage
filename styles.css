@@ -49,3 +49,8 @@ body {
     background-color: var(--accent-primary);
     cursor: pointer;
 }
+
+button > img{
+    width: 90%;
+    height: 90%;
+}
