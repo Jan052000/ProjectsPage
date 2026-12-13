@@ -3,7 +3,7 @@
     color: var(--text-primary);
 }
 
-.disable-select{
+.disable-select {
     user-select: none;
     -ms-user-select: none;
     -moz-user-select: none;
@@ -20,11 +20,11 @@ a {
     font-size: larger;
 }
 
-a[href] > :hover{
+a[href]> :hover {
     background-color: var(--accent-primary);
 }
 
-div > div{
+.wrap-overflow {
     overflow-wrap: break-word;
     word-wrap: break-word;
 }

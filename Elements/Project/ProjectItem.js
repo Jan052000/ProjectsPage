@@ -41,11 +41,11 @@ class ProjectElement extends HTMLElement {
     <link rel="stylesheet" href="global.css">
     <a id="${ProjectElement.projectLink}" target="_blank" rel="noopener noreferrer">
         <div class="wrapper Rounded disable-select">
-            <div id=${ProjectElement.projectTitleName} class ="title">Titel</div>
-            <div id="${ProjectElement.projectDescription}">Beschreibung</div>
-            <div id="${ProjectElement.projectLanguages}">Sprachen</div>
-            <div id="${ProjectElement.projectFrameworks}">Frameworks></div>
-            <div id=${ProjectElement.projectStatus}>Status</div>
+            <div id=${ProjectElement.projectTitleName} class ="title wrap-overflow">Titel</div>
+            <div id="${ProjectElement.projectDescription}" class="wrap-overflow">Beschreibung</div>
+            <div id="${ProjectElement.projectLanguages}" class="wrap-overflow">Sprachen</div>
+            <div id="${ProjectElement.projectFrameworks}" class="wrap-overflow">Frameworks></div>
+            <div id=${ProjectElement.projectStatus} class="wrap-overflow">Status</div>
         </div>
     </a>
     `;
